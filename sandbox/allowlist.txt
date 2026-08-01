@@ -1,0 +1,9 @@
+# domains the sandbox may reach (tinyproxy fnmatch patterns)
+api.anthropic.com
+claude.ai
+console.anthropic.com
+release.lean-lang.org
+# runtime apt escape hatch (signed debs); ports.ubuntu.com serves arm64
+archive.ubuntu.com
+security.ubuntu.com
+ports.ubuntu.com
