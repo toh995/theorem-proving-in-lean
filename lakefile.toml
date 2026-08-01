@@ -1,0 +1,6 @@
+name = "tpil"
+version = "0.1.0"
+defaultTargets = ["Tpil"]
+
+[[lean_lib]]
+name = "Tpil"
