@@ -1,0 +1,21 @@
+schemaVersion: "1"
+kind: mixin
+name: tpil
+network:
+  allowedDomains:
+    # Claude Code
+    - api.anthropic.com # API requests + WebFetch domain safety check
+    - claude.ai # claude.ai account authentication
+    - claude.com # sign-in page (redirects to claude.ai)
+    - platform.claude.com # OAuth token exchange/refresh — required for claude.ai accounts too
+    - downloads.claude.ai # native installer + auto-updater
+    - code.claude.com # docs lookups (claude-code-guide, pre-approved WebFetch)
+    # elan toolchain downloads
+    - release.lean-lang.org
+    # apt (signed debs; ports.ubuntu.com serves arm64)
+    - archive.ubuntu.com
+    - security.ubuntu.com
+    - ports.ubuntu.com
+environment:
+  variables:
+    DISABLE_TELEMETRY: "1"
