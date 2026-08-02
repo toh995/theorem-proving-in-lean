@@ -4,3 +4,4 @@ defaultTargets = ["Tpil"]
 
 [[lean_lib]]
 name = "Tpil"
+globs = ["Tpil.+"]
