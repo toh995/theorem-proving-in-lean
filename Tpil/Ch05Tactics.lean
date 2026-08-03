@@ -10,71 +10,51 @@ section Ch03Exercises
 
     -- commutativity of ∧ and ∨
     example : p ∧ q ↔ q ∧ p := by
-      constructor
-      case mp =>
-        intro ⟨hp, hq⟩
-        exact ⟨hq, hp⟩
-      case mpr =>
-        intro ⟨hq, hp⟩
-        exact ⟨hp, hq⟩
-
+      constructor <;> intro h <;> simp [*]
+      
     example : p ∨ q ↔ q ∨ p := by
-      constructor
-      case mp =>
-        intro
-        | Or.inl hp => exact Or.inr hp
-        | Or.inr hq => exact Or.inl hq
-      case mpr =>
-        intro
-        | Or.inl hq => exact Or.inr hq
-        | Or.inr hp => exact Or.inl hp
+      constructor <;> intro h <;> cases h <;> simp [*]
 
     -- associativity of ∧ and ∨
     example : (p ∧ q) ∧ r ↔ p ∧ (q ∧ r) := by
-      constructor
-      case mp =>
-        intro ⟨⟨hp, hq⟩, hr⟩
-        exact ⟨hp, ⟨hq, hr⟩⟩
-      case mpr =>
-        intro ⟨hp, ⟨hq, hr⟩⟩
-        exact ⟨⟨hp, hq⟩, hr⟩
+      constructor <;> intro h <;> simp [*]
 
     example : (p ∨ q) ∨ r ↔ p ∨ (q ∨ r) := by
       constructor
       case mp =>
         intro
-        | Or.inl (Or.inl hp) => exact Or.inl hp
-        | Or.inl (Or.inr hq) => exact Or.inr (Or.inl hq)
-        | Or.inr hr => exact Or.inr (Or.inr hr)
+        | Or.inl (Or.inl hp) => simp [*]
+        | Or.inl (Or.inr hq) => simp [*]
+        | Or.inr hr => simp [*]
       case mpr =>
         intro
-        | Or.inl hp => exact Or.inl (Or.inl hp)
-        | Or.inr (Or.inl hq) => exact Or.inl (Or.inr hq)
-        | Or.inr (Or.inr hr) => exact Or.inr hr
+        | Or.inl hp => simp [*]
+        | Or.inr (Or.inl hq) => simp [*]
+        | Or.inr (Or.inr hr) => simp [*]
 
     -- distributivity
     example : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) := by
       constructor
       case mp =>
         intro
-        | ⟨hp, Or.inl hq⟩ => exact Or.inl ⟨hp, hq⟩
-        | ⟨hp, Or.inr hr⟩ => exact Or.inr ⟨hp, hr⟩
+        | ⟨hp, Or.inl hq⟩ => simp [*]
+        | ⟨hp, Or.inr hr⟩ => simp [*]
       case mpr =>
         intro
-        | Or.inl ⟨hp, hq⟩ => exact ⟨hp, Or.inl hq⟩
-        | Or.inr ⟨hp, hr⟩ => exact ⟨hp, Or.inr hr⟩
+        | Or.inl ⟨hp, hq⟩ => simp [*]
+        | Or.inr ⟨hp, hr⟩ => simp [*]
 
     example : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) := by
       constructor
       case mp =>
         intro
-        | Or.inl hp => exact ⟨Or.inl hp, Or.inl hp⟩
-        | Or.inr ⟨hq, hr⟩ => exact ⟨Or.inr hq, Or.inr hr⟩
+        | Or.inl hp => simp [*]
+        | Or.inr ⟨hq, hr⟩ => simp [*]
       case mpr =>
         intro
-        | ⟨Or.inl hp, _⟩ => exact Or.inl hp
-        | ⟨_, Or.inl hp⟩ => exact Or.inl hp
-        | ⟨Or.inr hq, Or.inr hr⟩ => exact Or.inr ⟨hq, hr⟩
+        | ⟨Or.inl hp, _⟩ => simp [*]
+        | ⟨_, Or.inl hp⟩ => simp [*]
+        | ⟨Or.inr hq, Or.inr hr⟩ => simp [*]
 
     -- other properties
     example : (p → (q → r)) ↔ (p ∧ q → r) := by
@@ -82,39 +62,30 @@ section Ch03Exercises
       case mp =>
         intro h
         intro ⟨hp, hq⟩
-        apply h <;> assumption
+        simp [*]
       case mpr =>
         intro h
         intro hp hq
-        exact h ⟨hp, hq⟩
+        simp [*]
 
     example : ((p ∨ q) → r) ↔ (p → r) ∧ (q → r) := by
       constructor
       case mp =>
         intro h
-        constructor
-        . intro hp
-          apply h; exact Or.inl hp
-        . intro hq
-          apply h; exact Or.inr hq
+        constructor <;> intro h <;> simp [*]
       case mpr =>
         intro ⟨hpr, hqr⟩
-        intro
-        | Or.inl hp => exact hpr hp
-        | Or.inr hq => exact hqr hq
+        intro hpq
+        cases hpq <;> simp [*]
 
     example : ¬(p ∨ q) ↔ ¬p ∧ ¬q := by
       constructor
       case mp =>
         intro h
-        constructor
-        . intro hp; apply h; simp [*]
-        . intro hq; apply h; simp [*]
+        constructor <;> intro h2 <;> apply h <;> simp [*]
       case mpr =>
-        intro ⟨hnp, hnq⟩
-        intro
-        | Or.inl hp => contradiction
-        | Or.inr hq => contradiction
+        intro ⟨hnp, hnq⟩ hpq
+        cases hpq <;> contradiction
 
     example : ¬p ∨ ¬q → ¬(p ∧ q) := by
       intro h
@@ -128,7 +99,7 @@ section Ch03Exercises
     example : p ∧ ¬q → ¬(p → q) := by
       intro ⟨hp, hnq⟩
       intro hpq
-      have : q := hpq hp
+      have := hpq hp
       contradiction
 
     example : ¬p → (p → q) := by
