@@ -11,7 +11,7 @@ section Exercise01
       (fun (h : (∀ x, p x) ∧ (∀ x, q x)) =>
         fun x => ⟨h.left x, h.right x⟩
       )
-    
+
   example : (∀ x, p x → q x) → (∀ x, p x) → (∀ x, q x) :=
     fun (hpq : ∀ x, p x → q x) (hp : ∀ x, p x) =>
       fun x => (hpq x) (hp x)
@@ -59,7 +59,7 @@ section Exercise02
             (fun (hr : r) => Or.inr hr)
       )
   end
-  
+
   example : (∀ x, r → p x) ↔ (r → ∀ x, p x) :=
     Iff.intro
       (fun (h : ∀ x, r → p x) =>
@@ -89,22 +89,23 @@ section Exercise04
   def even (n : Nat) : Prop := ∃ (k : Nat), n = 2*k
 
   def prime (n : Nat) : Prop :=
+    n > 1 ∧
     ∀ (a b : Nat),
     a * b = n →
     (a = n ∧ b = 1) ∨ (a = 1 ∧ b = n)
 
   def infinitely_many_primes : Prop :=
-    ∀ n, prime n → ∃ m, prime m ∧ m > n
+    ∀ n, ∃ m, m > n ∧ prime m
 
   def Fermat_prime (n : Nat) : Prop :=
     prime n ∧ (∃ k, k > 0 ∧ n = 2^k + 1)
 
   def infinitely_many_Fermat_primes : Prop :=
-    ∀ n, Fermat_prime n → ∃ m, Fermat_prime m ∧ m > n
+    ∀ n, ∃ m, m > n ∧ Fermat_prime m
 
   def goldbach_conjecture : Prop :=
     ∀ n, (even n ∧ n > 2) → (∃ a b, n = a + b ∧ prime a ∧ prime b)
-    
+
   def Goldbach's_weak_conjecture : Prop :=
     ∀ n, (¬even n ∧ n > 5) → (∃ a b c, n = a + b + c ∧ prime a ∧ prime b ∧ prime c)
 
@@ -124,12 +125,12 @@ section Exercise05
   
   example (a : α) : r → (∃ x : α, r) :=
     fun (hr : r) => ⟨a, hr⟩
-  
+
   example : (∃ x, p x ∧ r) ↔ (∃ x, p x) ∧ r :=
     Iff.intro
       (fun ⟨x, hpx, hr⟩ => ⟨⟨x, hpx⟩, hr⟩)
       (fun ⟨⟨x, hpx⟩, hr⟩ => ⟨x, hpx, hr⟩)
-  
+
   example : (∃ x, p x ∨ q x) ↔ (∃ x, p x) ∨ (∃ x, q x) :=
     Iff.intro
       (fun ⟨x, hpqx⟩ =>
@@ -158,7 +159,7 @@ section Exercise05
               absurd this h
             )
       )
-  
+
   example : (∃ x, p x) ↔ ¬ (∀ x, ¬ p x) :=
     Iff.intro
       (fun ⟨x, hpx⟩ =>
@@ -178,7 +179,7 @@ section Exercise05
                 (fun (hnpx : ¬ p x) => hnpx)
           )
       )
-  
+
   example : (¬ ∃ x, p x) ↔ (∀ x, ¬ p x) :=
     Iff.intro
       (fun (h : ¬ ∃ x, p x) =>
@@ -225,7 +226,7 @@ section Exercise05
         fun x (hpx : p x) =>
           h ⟨x, hpx⟩
       )
-  
+
   example (a : α) : (∃ x, p x → r) ↔ (∀ x, p x) → r :=
     Iff.intro
       (fun (h1 : ∃ x, p x → r) =>
@@ -253,7 +254,7 @@ section Exercise05
               )
           )
       )
-  
+
   example (a : α) : (∃ x, r → p x) ↔ (r → ∃ x, p x) :=
     Iff.intro
       (fun ⟨x, h⟩ =>

@@ -1,7 +1,7 @@
 variable (p q r : Prop)
 
 -- commutativity of ∧ and ∨
-example : p ∧ q ↔ q ∧ p := 
+example : p ∧ q ↔ q ∧ p :=
   Iff.intro
     (fun (hpq : p ∧ q) =>
       have hp : p := hpq.left
@@ -35,7 +35,7 @@ example : (p ∧ q) ∧ r ↔ p ∧ (q ∧ r) :=
       have hp : p := hpq.left
       have hq : q := hpq.right
       have hr : r := h.right
-      show p ∧ (q ∧ r) from ⟨hp, ⟨hq, hr⟩⟩ 
+      show p ∧ (q ∧ r) from ⟨hp, ⟨hq, hr⟩⟩
     )
     (fun (h : p ∧ (q ∧ r)) =>
       have hp : p := h.left
@@ -49,7 +49,7 @@ example : (p ∨ q) ∨ r ↔ p ∨ (q ∨ r) :=
   Iff.intro
     (fun (h : (p ∨ q) ∨ r) =>
       h.elim
-        (fun (hpq : p ∨ q) => 
+        (fun (hpq : p ∨ q) =>
           hpq.elim
             (fun (hp : p) => Or.inl hp)
             (fun (hq : q) => Or.inr (Or.inl hq))
@@ -89,7 +89,7 @@ example : p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r) :=
           show p ∧ (q ∨ r) from ⟨hp, Or.inr hr⟩
         )
     )
-  
+
 example : p ∨ (q ∧ r) ↔ (p ∨ q) ∧ (p ∨ r) :=
   Iff.intro
     (fun (h : p ∨ (q ∧ r)) =>
@@ -126,7 +126,7 @@ example : (p → (q → r)) ↔ (p ∧ q → r) :=
       fun (hp : p) (hq : q) =>
         show r from h ⟨hp, hq⟩
     )
-  
+
 example : ((p ∨ q) → r) ↔ (p → r) ∧ (q → r) :=
   Iff.intro
     (fun (h : (p ∨ q) → r) =>
@@ -140,7 +140,7 @@ example : ((p ∨ q) → r) ↔ (p → r) ∧ (q → r) :=
           (fun (hp : p) => h.left hp)
           (fun (hq : q) => h.right hq)
     )
-  
+
 example : ¬(p ∨ q) ↔ ¬p ∧ ¬q :=
   Iff.intro
     (fun (h : ¬(p ∨ q)) =>
@@ -154,7 +154,7 @@ example : ¬(p ∨ q) ↔ ¬p ∧ ¬q :=
           (fun (hp : p) => h.left hp)
           (fun (hq : q) => h.right hq)
     )
-  
+
 example : ¬p ∨ ¬q → ¬(p ∧ q) :=
   fun (h : ¬p ∨ ¬q) =>
     h.elim
@@ -164,13 +164,13 @@ example : ¬p ∨ ¬q → ¬(p ∧ q) :=
       (fun (hnq : ¬q) =>
         fun (hpq : p ∧ q) => hnq hpq.right
       )
-  
+
 example : ¬(p ∧ ¬p) :=
   fun (h : p ∧ ¬p) =>
     have hp : p := h.left
     have hnp : ¬p := h.right
     show False from hnp hp
-  
+
 example : p ∧ ¬q → ¬(p → q) :=
   fun (h : p ∧ ¬q) =>
     have hp : p := h.left
@@ -178,13 +178,13 @@ example : p ∧ ¬q → ¬(p → q) :=
     fun (hpq : p → q) =>
       have hq : q := hpq hp
       show False from hnq hq
-  
+
 example : ¬p → (p → q) :=
   fun (hnp : ¬p) =>
     fun (hp : p) =>
       have f : False := hnp hp
       f.elim
-  
+
 example : (¬p ∨ q) → (p → q) :=
   fun (h : ¬p ∨ q) =>
     h.elim
@@ -194,7 +194,7 @@ example : (¬p ∨ q) → (p → q) :=
       (fun (hq : q) =>
         fun (_ : p) => hq
       )
-  
+
 example : p ∨ False ↔ p :=
   Iff.intro
     (fun (h : p ∨ False) =>
@@ -203,18 +203,18 @@ example : p ∨ False ↔ p :=
         (fun (f : False) => f.elim)
     )
     (fun (hp : p) => Or.inl hp)
-  
+
 example : p ∧ False ↔ False :=
   Iff.intro
     (fun (h : p ∧ False) => h.right)
     (fun (f : False) => f.elim)
-  
+
 example : (p → q) → (¬q → ¬p) :=
   fun (hpq : p → q) =>
     fun (hnq : ¬q) =>
       fun (hp : p) =>
         have hq : q := hpq hp
-        absurd hq hnq 
+        absurd hq hnq
 
 example : ¬(p ↔ ¬p) :=
   fun (h : p ↔ ¬p) =>
@@ -230,7 +230,7 @@ variable (p q r : Prop)
 example : (p → q ∨ r) → ((p → q) ∨ (p → r)) :=
   fun (h : p → q ∨ r) =>
     Or.elim (em q)
-      (fun (hq : q) => 
+      (fun (hq : q) =>
         suffices hpq : p → q from Or.inl hpq
         fun (_ : p) => hq
       )
@@ -241,7 +241,7 @@ example : (p → q ∨ r) → ((p → q) ∨ (p → r)) :=
             (fun (hq : q) => absurd hq hnq)
             (fun (hr : r) => hr)
       )
-  
+
 example : ¬(p ∧ q) → ¬p ∨ ¬q :=
   fun (h : ¬(p ∧ q)) =>
     Or.elim (em p)
@@ -254,7 +254,7 @@ example : ¬(p ∧ q) → ¬p ∨ ¬q :=
           (fun (hnq : ¬q) => hnq)
       )
       (fun (hnp : ¬p) => Or.inl hnp)
-  
+
 example : ¬(p → q) → p ∧ ¬q :=
   fun (hnpq : ¬(p → q)) =>
     Or.elim (em p)
@@ -279,7 +279,7 @@ example : (p → q) → (¬p ∨ q) :=
         Or.inr hq
       )
       (fun (hnp : ¬p) => Or.inl hnp)
-  
+
 example : (¬q → ¬p) → (p → q) :=
   fun (hcontra : ¬q → ¬p) =>
     Or.elim (em q)
